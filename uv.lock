@@ -3709,6 +3709,7 @@ dependencies = [
     { name = "torchaudio" },
     { name = "torchvision" },
     { name = "transformers" },
+    { name = "upstash-vector" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
@@ -3745,6 +3746,7 @@ requires-dist = [
     { name = "torchaudio", specifier = ">=2.11.0" },
     { name = "torchvision", specifier = ">=0.29.1" },
     { name = "transformers", specifier = ">=5.18.0" },
+    { name = "upstash-vector", specifier = ">=0.8.1" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.54.0" },
 ]
 
@@ -4487,6 +4489,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d9/68/f1b440335057bfce71b6e50a9d09445aa2ecbd08359a337976627b8409e7/tzdata-2026.5.tar.gz", hash = "sha256:8cc73c0a0bfca7dbfa59235d60b2eff82231dee33f53d206db1acd9173cfc0a7", size = 200404, upload-time = "2026-10-03T09:23:14.143Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/94/21/1e5995a1c920cce14e4bffae20c665ec10e7ed03ab25e006cd741092b718/tzdata-2026.5-py2.py3-none-any.whl", hash = "sha256:b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac", size = 347996, upload-time = "2026-10-03T09:23:12.535Z" },
+]
+
+[[package]]
+name = "upstash-vector"
+version = "0.8.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/56/68/04edd26e8f6bacb6da58d2141f3b5778aa342a07150e0b2d79070b7c55e2/upstash_vector-0.8.1.tar.gz", hash = "sha256:8c224a28d2e7e6909b3ad83d04bd243ae5caaf1022a6f63f3f19bfd12783819c", size = 19098, upload-time = "2026-11-24T08:00:05.185Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/03/57/46cf4b6059ccbbb6c5f9a769dbafcda907f3cf6d69d2167b5cba396a76e5/upstash_vector-0.8.1-py3-none-any.whl", hash = "sha256:96ab680c9365e591888943619fef3943c98a26c4a742533c461f19ee2dbc9021", size = 18883, upload-time = "2026-11-24T08:00:06.033Z" },
 ]
 
 [[package]]

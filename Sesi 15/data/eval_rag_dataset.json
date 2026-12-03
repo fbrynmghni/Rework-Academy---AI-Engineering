@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Berapa masa tunggu klaim rawat inap, rawat jalan, dan penyakit kritis pada polis kesehatan LindungiKu?",
+    "expected_chunk": "## Masa Tunggu\n\nSetiap polis kesehatan LindungiKu memiliki masa tunggu sebelum klaim dapat diajukan. Masa tunggu dihitung sejak tanggal polis dinyatakan aktif, bukan sejak tanggal pengajuan.\n\nMasa tunggu klaim rawat inap adalah 45 hari kalender. Masa tunggu klaim rawat jalan adalah 30 hari kalender. Masa tunggu untuk penyakit kritis yang tercantum pada Lampiran A polis adalah 9 bulan.\n\nPengecualian berlaku untuk kecelakaan. Klaim akibat kecelakaan dapat diajukan sejak hari pertama polis aktif, tanpa masa tunggu, dengan syarat kejadian dilaporkan paling lambat 3 hari kerja setelah kejadian.",
+    "expected_answer": "Masa tunggu klaim rawat inap 45 hari kalender, rawat jalan 30 hari kalender, dan penyakit kritis 9 bulan, dihitung sejak polis aktif. Klaim akibat kecelakaan tidak memiliki masa tunggu, tetapi harus dilaporkan paling lambat 3 hari kerja setelah kejadian."
+  },
+  {
+    "question": "Berapa co-payment yang ditanggung nasabah untuk klaim rawat inap senilai Rp 90 juta pada produk Prima?",
+    "expected_chunk": "## Co-payment\n\nUntuk klaim rawat inap dengan nilai di atas Rp 50 juta, nasabah menanggung co-payment sebesar 15 persen dari selisih di atas batas tersebut. Co-payment tidak berlaku untuk klaim rawat jalan dan tidak berlaku untuk klaim akibat kecelakaan.\n\nContoh perhitungan. Klaim rawat inap senilai Rp 90 juta pada produk Prima. Selisih di atas Rp 50 juta adalah Rp 40 juta. Co-payment nasabah adalah 15 persen dari Rp 40 juta, yaitu Rp 6 juta. LindungiKu menanggung Rp 84 juta.",
+    "expected_answer": "Co-payment nasabah adalah 15 persen dari Rp 40 juta (selisih di atas Rp 50 juta), yaitu Rp 6 juta. LindungiKu menanggung Rp 84 juta."
+  },
+  {
+    "question": "Berapa risiko sendiri untuk klaim kendaraan kerusakan sebagian dan kehilangan total?",
+    "expected_chunk": "## Masa Tunggu\n\nTidak ada masa tunggu untuk klaim kendaraan. Pertanggungan berlaku sejak polis aktif. Ketentuan ini berbeda dengan polis kesehatan, dan sering menjadi sumber kesalahpahaman nasabah yang memiliki kedua jenis polis.\n\n## Risiko Sendiri\n\nSetiap klaim kendaraan dikenakan risiko sendiri sebesar Rp 300 ribu untuk kerusakan sebagian. Untuk kehilangan total, risiko sendiri adalah 5 persen dari nilai klaim dengan minimum Rp 500 ribu.\n\nRisiko sendiri dipotong langsung dari nilai pencairan, bukan dibayarkan terpisah oleh nasabah.",
+    "expected_answer": "Risiko sendiri Rp 300 ribu untuk kerusakan sebagian. Untuk kehilangan total, 5 persen dari nilai klaim dengan minimum Rp 500 ribu. Risiko sendiri dipotong langsung dari nilai pencairan."
+  },
+  {
+    "question": "Berapa batas waktu pengajuan banding atas klaim yang ditolak dan apakah bisa diperpanjang?",
+    "expected_chunk": "## Batas Waktu\n\nBanding harus diajukan paling lambat 30 hari kalender sejak tanggal surat penolakan. Pengajuan melewati batas tersebut tidak dapat diproses oleh sistem.\n\nBatas ini tidak dapat diperpanjang, termasuk apabila nasabah sedang dirawat atau berada di luar negeri. Dalam keadaan tersebut, banding dapat diajukan oleh kuasa dengan surat kuasa bermeterai.",
+    "expected_answer": "Banding diajukan paling lambat 30 hari kalender sejak tanggal surat penolakan dan tidak dapat diperpanjang. Jika nasabah dirawat atau di luar negeri, banding dapat diajukan oleh kuasa dengan surat kuasa bermeterai."
+  },
+  {
+    "question": "Apakah data kesehatan nasabah boleh diunggah ke layanan chatbot publik untuk diringkas?",
+    "expected_chunk": "## Tempat Penyimpanan\n\nSeluruh data nasabah disimpan pada pusat data di dalam wilayah Indonesia. Data Tingkat 3 tidak boleh disalin ke perangkat pribadi, tidak boleh dikirim melalui aplikasi perpesanan, dan tidak boleh diunggah ke layanan pihak ketiga mana pun.\n\nKetentuan ini berlaku juga untuk layanan kecerdasan buatan. Karyawan tidak diperkenankan menyalin isi dokumen klaim ke layanan chatbot publik untuk keperluan apa pun, termasuk untuk meringkas atau menerjemahkan.",
+    "expected_answer": "Tidak boleh. Data Tingkat 3 (data kesehatan) tidak boleh disalin ke perangkat pribadi, dikirim via aplikasi perpesanan, atau diunggah ke layanan pihak ketiga. Ketentuan ini juga berlaku untuk chatbot publik, termasuk untuk meringkas atau menerjemahkan."
+  }
+]
