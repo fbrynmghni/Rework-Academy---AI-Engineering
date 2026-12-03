@@ -1,0 +1,18 @@
+# Sesi 13: dua library baru
+fastapi
+uvicorn
+httpx
+ollama
+
+# Sesi 16: semantic cache pakai Upstash Vector + embedding custom (nomic)
+upstash-vector
+
+# Sesi 14: tracing
+langsmith
+
+# Sudah terpasang sejak Sesi 11 dan 12 (dipakai oleh app/ai/ dan data/)
+python-dotenv
+numpy
+faiss-cpu
+langgraph
+typing_extensions

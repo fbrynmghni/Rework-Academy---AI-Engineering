@@ -1,23 +1,20 @@
 """
-Data layer Sesi 13: retrieval dari knowledge base Sesi 11.
+Sesi 12 — jembatan ke sistem RAG dari Sesi 11
+==============================================
 
-Isinya sama dengan rag_sesi11.py di Sesi 12. Satu-satunya perubahan: file ini
-sekarang tinggal di folder data/, bersama index-nya, dan mencari index di
-folder ini lebih dulu.
+Modul kecil ini memuat index FAISS dan potongan dokumen yang sudah Anda bangun
+di Sesi 11, lalu menyediakan satu fungsi saja:
 
-Yang boleh memakai file ini hanya AI logic layer (app/ai/workflow_sesi12.py):
-
-    from data.rag_sesi11 import cari
+    from rag_sesi11 import cari
     potongan = cari("masa tunggu klaim rawat inap", k=3)
 
-API layer (app/main.py) tidak pernah meng-import file ini.
+Tujuannya supaya Sesi 12 tidak perlu membangun ulang RAG dari nol. Yang kita
+bangun hari ini adalah alur di atasnya, bukan retrieval-nya.
 
-Letakkan dua file dari Sesi 11 di folder data/ ini:
-    index_lindungiku.faiss
-    potongan.json
-
-Uji data layer sendirian, dari folder bagian (misalnya 13-4_layanan_ai/):
-    python -m data.rag_sesi11
+Prasyarat:
+    pip install google-genai python-dotenv numpy faiss-cpu
+    file .env berisi GEMINI_API_KEY
+    index_lindungiku.faiss dan potongan.json dari Sesi 11
 """
 
 import json
@@ -26,26 +23,21 @@ import pathlib
 
 import faiss
 import numpy as np
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+import ollama
 
-load_dotenv()
-
-MODEL_EMBED = "gemini-embedding-001"
+MODEL_EMBED = "nomic-embed-text:latest"
 DIMENSI = 768
 
 
 def akar_sesi():
-    # Cari index di folder data/ ini dulu, lalu di folder sesi-13/ sebagai cadangan.
-    folder_data = pathlib.Path(__file__).resolve().parent
-    for p in (folder_data, folder_data.parent.parent):
+    # Folder yang memuat index_lindungiku.faiss, entah folder ini atau induknya.
+    for p in (pathlib.Path("."), pathlib.Path(".."), pathlib.Path("../..")):
         if (p / "index_lindungiku.faiss").is_file():
-            return p
+            return p.resolve()
     raise SystemExit(
         "index_lindungiku.faiss tidak ditemukan.\n"
-        f"Salin index_lindungiku.faiss dan potongan.json dari Sesi 11 ke {folder_data}.\n"
-        "Baca Troubleshooting - Sesi 13, bagian A."
+        "Jalankan notebook dari folder Sesi 12, atau salin index dan potongan.json\n"
+        "dari folder Sesi 11 Anda. Baca Troubleshooting bagian A."
     )
 
 
@@ -65,7 +57,7 @@ _key = os.getenv("GEMINI_API_KEY")
 if not _key:
     raise SystemExit("GEMINI_API_KEY tidak ditemukan. Periksa file .env.")
 
-client = genai.Client(api_key=_key)
+client = ollama.Client()
 
 
 def normalisasi(v):
@@ -77,15 +69,12 @@ def normalisasi(v):
 def _embed_pertanyaan(teks):
     # task_type untuk pertanyaan berbeda dari task_type untuk dokumen.
     # Tertukar tidak memunculkan error, hanya membuat hasil pencarian melemah.
-    resp = client.models.embed_content(
+    resp = client.embed(
         model=MODEL_EMBED,
-        contents=[teks],
-        config=types.EmbedContentConfig(
-            task_type="RETRIEVAL_QUERY",
-            output_dimensionality=DIMENSI,
-        ),
+        input=teks
     )
-    v = np.array([e.values for e in resp.embeddings], dtype="float32")
+
+    v = np.array(resp.embeddings, dtype="float32")
     return normalisasi(v)
 
 
